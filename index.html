@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FerroMax – Tu Ferretería de Confianza</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- ===== TOP BAR ===== -->
+<div class="topbar">
+  <div class="container topbar__inner">
+    <span><i class="fas fa-phone"></i> +51 987 654 321 &nbsp;|&nbsp; <i class="fas fa-envelope"></i> ventas@ferromax.pe</span>
+    <span><i class="fas fa-map-marker-alt"></i> Lima, Perú &nbsp;|&nbsp; Lun–Sáb 8am–7pm</span>
+  </div>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header class="header" id="header">
+  <div class="container header__inner">
+
+    <!-- LOGO -->
+    <a href="#" class="logo">
+      <span class="logo__icon"><i class="fas fa-toolbox"></i></span>
+      <span class="logo__text">Ferro<strong>Max</strong></span>
+    </a>
+
+    <!-- SEARCH -->
+    <div class="search-bar">
+      <select class="search-bar__cat" id="searchCat">
+        <option>Todas</option>
+        <option>Herramientas</option>
+        <option>Pinturas</option>
+        <option>Electricidad</option>
+        <option>Plomería</option>
+        <option>Seguridad</option>
+      </select>
+      <input type="text" class="search-bar__input" id="searchInput" placeholder="Buscar productos, marcas…" />
+      <button class="search-bar__btn" onclick="handleSearch()"><i class="fas fa-search"></i></button>
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="header__actions">
+      <button class="btn-icon" id="btnLogin" onclick="openModal('modalLogin')" title="Iniciar sesión">
+        <i class="fas fa-user"></i>
+        <span>Ingresar</span>
+      </button>
+      <button class="btn-icon cart-btn" onclick="openCart()" title="Carrito">
+        <i class="fas fa-shopping-cart"></i>
+        <span>Carrito</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+
+    <!-- HAMBURGER -->
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <!-- NAV -->
+  <nav class="nav" id="mainNav">
+    <div class="container nav__inner">
+      <a href="#" class="nav__item"><i class="fas fa-home"></i> Inicio</a>
+      <a href="#categorias" class="nav__item"><i class="fas fa-th-large"></i> Categorías</a>
+      <a href="#ofertas" class="nav__item nav__item--hot"><i class="fas fa-fire"></i> Ofertas</a>
+      <a href="#productos" class="nav__item"><i class="fas fa-boxes"></i> Productos</a>
+      <a href="#marcas" class="nav__item"><i class="fas fa-star"></i> Marcas</a>
+      <a href="#resenas" class="nav__item"><i class="fas fa-comments"></i> Reseñas</a>
+      <a href="#contacto" class="nav__item"><i class="fas fa-headset"></i> Contacto</a>
+    </div>
+  </nav>
+</header>
+
+<!-- ===== HERO / PORTADA ===== -->
+<section class="hero" id="inicio">
+  <div class="hero__slides">
+    <div class="hero__slide active" style="--bg:url('https://images.unsplash.com/photo-1504148455328-c376907d081c?w=1400')">
+      <div class="hero__overlay"></div>
+      <div class="hero__content">
+        <span class="hero__tag">⚡ Oferta de la semana</span>
+        <h1>Herramientas<br><strong>Profesionales</strong></h1>
+        <p>Equipa tu obra con las mejores marcas del mercado a precios imbatibles.</p>
+        <div class="hero__btns">
+          <a href="#productos" class="btn btn--primary">Ver productos <i class="fas fa-arrow-right"></i></a>
+          <a href="#ofertas" class="btn btn--outline">Ver ofertas</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero__slide" style="--bg:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1400')">
+      <div class="hero__overlay"></div>
+      <div class="hero__content">
+        <span class="hero__tag">🎨 Nueva colección</span>
+        <h1>Pinturas &<br><strong>Acabados</strong></h1>
+        <p>Transforma tus espacios con nuestra gama completa de pinturas y barnices.</p>
+        <div class="hero__btns">
+          <a href="#categorias" class="btn btn--primary">Explorar <i class="fas fa-arrow-right"></i></a>
+          <a href="#resenas" class="btn btn--outline">Opiniones</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero__slide" style="--bg:url('https://images.unsplash.com/photo-1581244277943-fe4a9c777189?w=1400')">
+      <div class="hero__overlay"></div>
+      <div class="hero__content">
+        <span class="hero__tag">🔧 Instalación</span>
+        <h1>Plomería &<br><strong>Electricidad</strong></h1>
+        <p>Todo lo que necesitas para instalaciones eléctricas y sanitarias.</p>
+        <div class="hero__btns">
+          <a href="#categorias" class="btn btn--primary">Ver categorías <i class="fas fa-arrow-right"></i></a>
+          <a href="#contacto" class="btn btn--outline">Asesoría</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Controls -->
+  <button class="hero__arrow hero__arrow--prev" onclick="prevSlide()"><i class="fas fa-chevron-left"></i></button>
+  <button class="hero__arrow hero__arrow--next" onclick="nextSlide()"><i class="fas fa-chevron-right"></i></button>
+  <div class="hero__dots" id="heroDots"></div>
+
+  <!-- Stats bar -->
+  <div class="hero__stats">
+    <div class="stat"><span class="stat__num">+5000</span><span class="stat__lbl">Productos</span></div>
+    <div class="stat"><span class="stat__num">+200</span><span class="stat__lbl">Marcas</span></div>
+    <div class="stat"><span class="stat__num">+10k</span><span class="stat__lbl">Clientes</span></div>
+    <div class="stat"><span class="stat__num">15+</span><span class="stat__lbl">Años de exp.</span></div>
+  </div>
+</section>
+
+<!-- ===== BANNERS RÁPIDOS ===== -->
+<section class="quick-banners container">
+  <div class="qb qb--delivery"><i class="fas fa-truck"></i><div><strong>Envío rápido</strong><p>Lima y provincias</p></div></div>
+  <div class="qb qb--secure"><i class="fas fa-shield-alt"></i><div><strong>Compra segura</strong><p>Pago 100% protegido</p></div></div>
+  <div class="qb qb--support"><i class="fas fa-headset"></i><div><strong>Soporte técnico</strong><p>Lunes a sábado</p></div></div>
+  <div class="qb qb--return"><i class="fas fa-undo"></i><div><strong>Devoluciones</strong><p>30 días garantía</p></div></div>
+</section>
+
+<!-- ===== CATEGORÍAS ===== -->
+<section class="section" id="categorias">
+  <div class="container">
+    <div class="section__head">
+      <h2 class="section__title">Categorías</h2>
+      <p class="section__sub">Encuentra todo lo que necesitas para tu obra o proyecto</p>
+    </div>
+    <div class="categories-grid">
+      <a class="cat-card" href="#" data-cat="Herramientas Manuales">
+        <div class="cat-card__icon"><i class="fas fa-hammer"></i></div>
+        <span>Herramientas Manuales</span>
+        <small>+320 productos</small>
+      </a>
+      <a class="cat-card" href="#" data-cat="Herramientas Eléctricas">
+        <div class="cat-card__icon"><i class="fas fa-bolt"></i></div>
+        <span>Herramientas Eléctricas</span>
+        <small>+180 productos</small>
+      </a>
+      <a class="cat-card" href="#" data-cat="Pinturas">
+        <div class="cat-card__icon"><i class="fas fa-paint-roller"></i></div>
+        <span>Pinturas y Acabados</span>
+        <small>+250 productos</small>
+      </a>
+      <a class="cat-card" href="#" data-cat="Plomería">
+        <div class="cat-card__icon"><i class="fas fa-faucet"></i></div>
+        <span>Plomería</span>
+        <small>+400 productos</small>
+      </a>
+      <a class="cat-card" href="#" data-cat="Electricidad">
+        <div class="cat-card__icon"><i class="fas fa-plug"></i></div>
+        <span>Electricidad</span>
+        <small>+290 productos</small>
+      </a>
+      <a class="cat-card" href="#" data-cat="Construcción">
+        <div class="cat-card__icon"><i class="fas fa-hard-hat"></i></div>
+        <span>Materiales de Construcción</span>
+        <small>+500 productos</small>
+      </a>
+      <a class="cat-card" href="#" data-cat="Seguridad">
+        <div class="cat-card__icon"><i class="fas fa-lock"></i></div>
+        <span>Seguridad y EPP</span>
+        <small>+150 productos</small>
+      </a>
+      <a class="cat-card" href="#" data-cat="Jardín">
+        <div class="cat-card__icon"><i class="fas fa-leaf"></i></div>
+        <span>Jardín y Exteriores</span>
+        <small>+200 productos</small>
+      </a>
+      <a class="cat-card" href="#" data-cat="Cerrajería">
+        <div class="cat-card__icon"><i class="fas fa-key"></i></div>
+        <span>Cerrajería</span>
+        <small>+130 productos</small>
+      </a>
+      <a class="cat-card" href="#" data-cat="Soldadura">
+        <div class="cat-card__icon"><i class="fas fa-fire-alt"></i></div>
+        <span>Soldadura</span>
+        <small>+90 productos</small>
+      </a>
+      <a class="cat-card" href="#" data-cat="Tornillos">
+        <div class="cat-card__icon"><i class="fas fa-cog"></i></div>
+        <span>Tornillos y Fijaciones</span>
+        <small>+600 productos</small>
+      </a>
+      <a class="cat-card cat-card--more" href="#">
+        <div class="cat-card__icon"><i class="fas fa-ellipsis-h"></i></div>
+        <span>Ver todas</span>
+        <small>+5000 productos</small>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== OFERTA DESTACADA ===== -->
+<section class="promo-banner" id="ofertas">
+  <div class="container promo-banner__inner">
+    <div class="promo-banner__text">
+      <span class="promo-banner__tag">🔥 Oferta especial</span>
+      <h2>Hasta <strong>40% OFF</strong> en<br>Herramientas Eléctricas</h2>
+      <p>Solo por esta semana. Aprovecha los mejores precios del año en taladros, esmeriles, sierras y más.</p>
+      <a href="#productos" class="btn btn--primary">Ver ofertas <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="promo-banner__countdown">
+      <p>Termina en:</p>
+      <div class="countdown" id="countdown">
+        <div class="countdown__box"><span id="cdDays">00</span><label>Días</label></div>
+        <div class="countdown__box"><span id="cdHours">00</span><label>Horas</label></div>
+        <div class="countdown__box"><span id="cdMins">00</span><label>Min</label></div>
+        <div class="countdown__box"><span id="cdSecs">00</span><label>Seg</label></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRODUCTOS DESTACADOS ===== -->
+<section class="section" id="productos">
+  <div class="container">
+    <div class="section__head">
+      <h2 class="section__title">Productos Destacados</h2>
+      <p class="section__sub">Los más vendidos de nuestra tienda</p>
+    </div>
+
+    <!-- Filter tabs -->
+    <div class="prod-tabs" id="prodTabs">
+      <button class="prod-tab active" onclick="filterTab(this,'all')">Todos</button>
+      <button class="prod-tab" onclick="filterTab(this,'herramientas')">Herramientas</button>
+      <button class="prod-tab" onclick="filterTab(this,'pinturas')">Pinturas</button>
+      <button class="prod-tab" onclick="filterTab(this,'electricidad')">Electricidad</button>
+      <button class="prod-tab" onclick="filterTab(this,'plomeria')">Plomería</button>
+    </div>
+
+    <div class="products-grid" id="productsGrid">
+      <!-- Cards generadas por JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ===== MARCAS ===== -->
+<section class="brands-section" id="marcas">
+  <div class="container">
+    <div class="section__head">
+      <h2 class="section__title">Nuestras Marcas</h2>
+    </div>
+    <div class="brands-track">
+      <div class="brands-inner" id="brandsInner">
+        <!-- duplicado por JS para loop -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RESEÑAS ===== -->
+<section class="section reviews-section" id="resenas">
+  <div class="container">
+    <div class="section__head">
+      <h2 class="section__title">Lo que dicen nuestros clientes</h2>
+      <p class="section__sub">Opiniones verificadas de compradores reales</p>
+    </div>
+
+    <div class="reviews-summary">
+      <div class="reviews-score">
+        <span class="reviews-score__num">4.8</span>
+        <div class="reviews-score__stars">★★★★★</div>
+        <p>Basado en 1,243 reseñas</p>
+      </div>
+      <div class="reviews-bars">
+        <div class="rbar"><span>5★</span><div class="rbar__track"><div class="rbar__fill" style="width:82%"></div></div><span>82%</span></div>
+        <div class="rbar"><span>4★</span><div class="rbar__track"><div class="rbar__fill" style="width:12%"></div></div><span>12%</span></div>
+        <div class="rbar"><span>3★</span><div class="rbar__track"><div class="rbar__fill" style="width:4%"></div></div><span>4%</span></div>
+        <div class="rbar"><span>2★</span><div class="rbar__track"><div class="rbar__fill" style="width:1%"></div></div><span>1%</span></div>
+        <div class="rbar"><span>1★</span><div class="rbar__track"><div class="rbar__fill" style="width:1%"></div></div><span>1%</span></div>
+      </div>
+    </div>
+
+    <div class="reviews-grid" id="reviewsGrid">
+      <!-- generado por JS -->
+    </div>
+
+    <!-- Formulario reseña -->
+    <div class="review-form-wrap">
+      <h3>Deja tu reseña</h3>
+      <div class="review-form" id="reviewForm">
+        <input type="text" id="rfName" placeholder="Tu nombre" />
+        <input type="text" id="rfProduct" placeholder="Producto comprado" />
+        <div class="star-picker" id="starPicker">
+          <span onclick="setStars(1)">★</span><span onclick="setStars(2)">★</span>
+          <span onclick="setStars(3)">★</span><span onclick="setStars(4)">★</span>
+          <span onclick="setStars(5)">★</span>
+        </div>
+        <textarea id="rfComment" placeholder="Cuéntanos tu experiencia…" rows="4"></textarea>
+        <button class="btn btn--primary" onclick="submitReview()">Enviar reseña <i class="fas fa-paper-plane"></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACTO ===== -->
+<section class="section contact-section" id="contacto">
+  <div class="container contact-inner">
+    <div class="contact-info">
+      <h2>¿Necesitas ayuda?</h2>
+      <p>Nuestro equipo de asesores técnicos está listo para ayudarte.</p>
+      <ul>
+        <li><i class="fas fa-phone"></i> +51 987 654 321</li>
+        <li><i class="fab fa-whatsapp"></i> WhatsApp: +51 987 654 321</li>
+        <li><i class="fas fa-envelope"></i> ventas@ferromax.pe</li>
+        <li><i class="fas fa-map-marker-alt"></i> Av. Los Constructores 1200, Lima</li>
+        <li><i class="fas fa-clock"></i> Lun–Sáb: 8:00am – 7:00pm</li>
+      </ul>
+    </div>
+    <div class="contact-form">
+      <h3>Envíanos un mensaje</h3>
+      <input type="text" placeholder="Nombre completo" />
+      <input type="email" placeholder="Correo electrónico" />
+      <input type="text" placeholder="Asunto" />
+      <textarea placeholder="Tu mensaje…" rows="4"></textarea>
+      <button class="btn btn--primary">Enviar mensaje <i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__col">
+      <div class="logo"><span class="logo__icon"><i class="fas fa-toolbox"></i></span><span class="logo__text">Ferro<strong>Max</strong></span></div>
+      <p>Tu ferretería de confianza en Lima. Calidad garantizada y los mejores precios del mercado.</p>
+      <div class="footer__social">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+    <div class="footer__col">
+      <h4>Categorías</h4>
+      <ul>
+        <li><a href="#">Herramientas Manuales</a></li>
+        <li><a href="#">Herramientas Eléctricas</a></li>
+        <li><a href="#">Pinturas y Acabados</a></li>
+        <li><a href="#">Plomería</a></li>
+        <li><a href="#">Electricidad</a></li>
+        <li><a href="#">Construcción</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h4>Mi Cuenta</h4>
+      <ul>
+        <li><a href="#" onclick="openModal('modalLogin')">Iniciar sesión</a></li>
+        <li><a href="#" onclick="openModal('modalRegister')">Registrarse</a></li>
+        <li><a href="#">Mis pedidos</a></li>
+        <li><a href="#">Lista de deseos</a></li>
+        <li><a href="#">Seguimiento</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h4>Información</h4>
+      <ul>
+        <li><a href="#">Sobre nosotros</a></li>
+        <li><a href="#">Políticas de envío</a></li>
+        <li><a href="#">Devoluciones</a></li>
+        <li><a href="#">Términos y condiciones</a></li>
+        <li><a href="#">Privacidad</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <div class="container">
+      <p>© 2025 FerroMax. Todos los derechos reservados.</p>
+      <div class="footer__payments">
+        <i class="fab fa-cc-visa"></i>
+        <i class="fab fa-cc-mastercard"></i>
+        <i class="fab fa-paypal"></i>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== CARRITO SIDEBAR ===== -->
+<!-- ===== CARRITO SIDEBAR ===== -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+<aside class="cart-sidebar" id="cartSidebar">
+  <div class="cart-sidebar__head">
+    <h3><i class="fas fa-shopping-cart"></i> Mi Carrito</h3>
+    <button onclick="closeCart()"><i class="fas fa-times"></i></button>
+  </div>
+
+  <div class="cart-sidebar__items" id="cartItems">
+    <div class="cart-empty">
+      <i class="fas fa-box-open"></i>
+      <p>Tu carrito está vacío</p>
+    </div>
+  </div>
+
+  <div class="cart-sidebar__foot" id="cartFoot" style="display:none">
+    <div class="cart-total">
+      <span>Total:</span>
+      <strong id="cartTotal">S/ 0.00</strong>
+    </div>
+
+    <!-- BOTÓN WHATSAPP -->
+    <a href="https://w.app/rampko" target="_blank" class="btn btn--primary w100">
+      <i class="fab fa-whatsapp"></i> Pedir por WhatsApp
+    </a>
+
+    <button class="btn btn--outline w100 mt8" onclick="clearCart()">
+      Vaciar carrito
+    </button>
+  </div>
+</aside>
+
+<!-- ===== MODAL LOGIN ===== -->
+<div class="modal-overlay" id="modalLogin" onclick="closeModalOutside(event,'modalLogin')">
+  <div class="modal">
+    <button class="modal__close" onclick="closeModal('modalLogin')"><i class="fas fa-times"></i></button>
+    <div class="modal__tabs">
+      <button class="modal__tab active" onclick="switchTab(this,'tabLoginForm')">Iniciar sesión</button>
+      <button class="modal__tab" onclick="switchTab(this,'tabRegisterForm')">Registrarse</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="modal__panel active" id="tabLoginForm">
+      <h2>¡Bienvenido de vuelta!</h2>
+      <p>Ingresa a tu cuenta para continuar</p>
+      <div class="form-group">
+        <label>Correo electrónico</label>
+        <input type="email" id="loginEmail" placeholder="tu@correo.com" />
+      </div>
+      <div class="form-group">
+        <label>Contraseña</label>
+        <div class="input-pass">
+          <input type="password" id="loginPass" placeholder="••••••••" />
+          <button type="button" onclick="togglePass('loginPass')"><i class="fas fa-eye"></i></button>
+        </div>
+      </div>
+      <div class="form-check">
+        <input type="checkbox" id="rememberMe"/><label for="rememberMe">Recordarme</label>
+        <a href="#" class="ml-auto">¿Olvidaste tu contraseña?</a>
+      </div>
+      <button class="btn btn--primary w100" onclick="doLogin()">Iniciar sesión</button>
+      <div class="form-divider">o continúa con</div>
+      <div class="social-btns">
+        <button class="btn-social btn-social--google"><i class="fab fa-google"></i> Google</button>
+        <button class="btn-social btn-social--fb"><i class="fab fa-facebook-f"></i> Facebook</button>
+      </div>
+      <p class="modal__switch">¿No tienes cuenta? <a href="#" onclick="switchTabByName('tabRegisterForm')">Regístrate gratis</a></p>
+    </div>
+
+    <!-- REGISTER -->
+    <div class="modal__panel" id="tabRegisterForm">
+      <h2>Crea tu cuenta</h2>
+      <p>Regístrate y accede a precios exclusivos</p>
+      <div class="form-row">
+        <div class="form-group"><label>Nombre</label><input type="text" id="regName" placeholder="Juan"/></div>
+        <div class="form-group"><label>Apellido</label><input type="text" id="regLast" placeholder="Pérez"/></div>
+      </div>
+      <div class="form-group"><label>Correo electrónico</label><input type="email" id="regEmail" placeholder="tu@correo.com"/></div>
+      <div class="form-group"><label>Teléfono</label><input type="tel" id="regPhone" placeholder="+51 987 654 321"/></div>
+      <div class="form-group">
+        <label>Contraseña</label>
+        <div class="input-pass">
+          <input type="password" id="regPass" placeholder="Mínimo 8 caracteres"/>
+          <button type="button" onclick="togglePass('regPass')"><i class="fas fa-eye"></i></button>
+        </div>
+        <div class="pass-strength" id="passStrength"></div>
+      </div>
+      <div class="form-check">
+        <input type="checkbox" id="acceptTerms"/><label for="acceptTerms">Acepto los <a href="#">Términos y Condiciones</a></label>
+      </div>
+      <button class="btn btn--primary w100" onclick="doRegister()">Crear cuenta <i class="fas fa-user-plus"></i></button>
+      <p class="modal__switch">¿Ya tienes cuenta? <a href="#" onclick="switchTabByName('tabLoginForm')">Inicia sesión</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL PRODUCTO ===== -->
+<div class="modal-overlay" id="modalProduct" onclick="closeModalOutside(event,'modalProduct')">
+  <div class="modal modal--product">
+    <button class="modal__close" onclick="closeModal('modalProduct')"><i class="fas fa-times"></i></button>
+    <div id="modalProductContent"></div>
+  </div>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast"></div>
+
+<!-- ===== WHATSAPP FLOAT ===== -->
+<a href="https://w.app/rampko" class="whatsapp-float" target="_blank" title="Chatear por WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- ===== BACK TO TOP ===== -->
+<button class="back-top" id="backTop" onclick="scrollToTop()"><i class="fas fa-chevron-up"></i></button>
+
+<script src="script.js"></script>
+</body>
+</html>
